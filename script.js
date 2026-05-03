@@ -128,8 +128,91 @@ function animateHeroLines() {
 })();
 
 /* ===============================
-   6. PARALLAX — removed for performance
+   5. CHAPTER SLIDER — mobile only
    =============================== */
+(function initChapterSlider() {
+  const slider  = document.getElementById('chaptersSlider');
+  const track   = document.getElementById('chaptersTrack');
+  const dots    = document.querySelectorAll('.slider-dot');
+  const prevBtn = document.getElementById('sliderPrev');
+  const nextBtn = document.getElementById('sliderNext');
+  const label   = document.getElementById('sliderLabel');
+
+  if (!slider || !track) return;
+
+  // Only activate on mobile
+  if (window.innerWidth > 768) return;
+
+  const TOTAL   = 4;
+  let current   = 0;
+  let startX    = 0;
+  let startY    = 0;
+  let isDragging = false;
+
+  const chapterLabels = [
+    'Chapter 01 — Who We Are',
+    'Chapter 02 — The Year in Review',
+    'Chapter 03 — Honours & Glory',
+    'Chapter 04 — Through the Lens',
+  ];
+
+  function goTo(idx) {
+    current = Math.max(0, Math.min(idx, TOTAL - 1));
+    track.style.transform = `translateX(-${current * 25}%)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    if (label) label.textContent = chapterLabels[current];
+    if (prevBtn) prevBtn.disabled = current === 0;
+    if (nextBtn) nextBtn.disabled = current === TOTAL - 1;
+
+    // Trigger reveal animations on newly visible slide
+    setTimeout(() => {
+      const slide = track.querySelectorAll('.chapter-slide')[current];
+      if (slide) {
+        slide.querySelectorAll('.reveal-up, .reveal-left, .reveal-right').forEach(el => {
+          el.classList.add('visible');
+        });
+      }
+    }, 200);
+  }
+
+  // Button nav
+  if (prevBtn) prevBtn.addEventListener('click', () => goTo(current - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => goTo(current + 1));
+
+  // Dot nav
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => goTo(parseInt(dot.dataset.slide)));
+  });
+
+  // Touch swipe — only horizontal, don't hijack vertical scroll
+  slider.addEventListener('touchstart', e => {
+    startX    = e.touches[0].clientX;
+    startY    = e.touches[0].clientY;
+    isDragging = true;
+  }, { passive: true });
+
+  slider.addEventListener('touchend', e => {
+    if (!isDragging) return;
+    isDragging = false;
+    const dx = startX - e.changedTouches[0].clientX;
+    const dy = Math.abs(startY - e.changedTouches[0].clientY);
+    // Only trigger if clearly horizontal (dx > 50, and more horizontal than vertical)
+    if (Math.abs(dx) > 50 && Math.abs(dx) > dy * 1.5) {
+      dx > 0 ? goTo(current + 1) : goTo(current - 1);
+    }
+  }, { passive: true });
+
+  // Keyboard (when slider is in viewport)
+  document.addEventListener('keydown', e => {
+    const rect = slider.getBoundingClientRect();
+    if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+    if (e.key === 'ArrowRight') goTo(current + 1);
+    if (e.key === 'ArrowLeft')  goTo(current - 1);
+  });
+
+  // Init first slide
+  goTo(0);
+})();
 /* Parallax disabled — was causing scroll jank on low-end devices */
 
 /* ===============================
