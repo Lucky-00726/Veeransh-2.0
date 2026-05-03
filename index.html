@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veeransh 2.0 — NCC Annual Magazine 2025 | Deshbandhu College</title>
+  <meta name="description" content="Veeransh 2.0 — The Official Annual Magazine of NCC Unit, Deshbandhu College, 2025" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Bebas Neue (display) + DM Sans (body) + Playfair Display (accent) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===================== CURSOR ===================== -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- ===================== LOADER ===================== -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-text">VEERANSH <span>2.0</span></div>
+      <div class="loader-sub">Deshbandhu College · NCC Annual Magazine 2025</div>
+      <div class="loader-bar"><div class="loader-progress" id="loaderProgress"></div></div>
+    </div>
+  </div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      <span class="logo-text">VEERANSH <span class="logo-version">2.0</span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#events" class="nav-link">Events</a></li>
+      <li><a href="#achievements" class="nav-link">Achievements</a></li>
+      <li><a href="#gallery" class="nav-link">Gallery</a></li>
+      <li><a href="#magazine" class="nav-link">Magazine</a></li>
+    </ul>
+    <a href="#magazine" class="nav-cta">Read Issue</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#about" class="mob-link">About</a></li>
+      <li><a href="#events" class="mob-link">Events</a></li>
+      <li><a href="#achievements" class="mob-link">Achievements</a></li>
+      <li><a href="#gallery" class="mob-link">Gallery</a></li>
+      <li><a href="#magazine" class="mob-link">Magazine</a></li>
+    </ul>
+  </div>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="hero">
+    <!-- Animated grid background -->
+    <div class="hero-grid"></div>
+    <!-- Decorative shapes -->
+    <div class="hero-shape shape-1"></div>
+    <div class="hero-shape shape-2"></div>
+    <div class="hero-shape shape-3"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span>Deshbandhu College Presents</span>
+        <span class="eyebrow-line"></span>
+      </div>
+      <h1 class="hero-title">
+        <span class="title-line line-1">VEERANSH</span>
+        <span class="title-line line-2 italic-accent"></span>
+        <span class="title-line line-3">2.0</span>
+      </h1>
+      <p class="hero-tagline">
+        Courage chronicled. Leadership celebrated. Legacy preserved.<br />
+        <em>Deshbandhu College NCC Unit · 2025</em>
+      </p>
+      <div class="hero-actions">
+        <a href="#about" class="btn btn-primary">
+          <span>Explore</span>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#magazine" class="btn btn-ghost">Read Magazine</a>
+      </div>
+    </div>
+
+    <!-- Stats ribbon -->
+    <div class="hero-stats">
+      <div class="stat"><strong>12+</strong><span>Events</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>48</strong><span>Cadets Featured</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>6</strong><span>Achievements</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>2025</strong><span>Edition</span></div>
+    </div>
+  </section>
+
+  <!-- marquee removed -->
+
+  <!-- ===================== ABOUT ===================== -->
+  <section class="about section" id="about">
+    <div class="section-container">
+      <div class="about-layout">
+
+        <!-- Left: Big decorative letter + text -->
+        <div class="about-left reveal-left">
+          <div class="chapter-tag">Chapter 01 — Who We Are</div>
+          <h2 class="section-title">Shaping<br /><em>Leaders,</em><br />One Cadet<br />at a Time.</h2>
+          <div class="about-divider"></div>
+          <p class="about-body">
+            The National Cadet Corps stands as India's premier youth development organisation — 
+            a crucible where ordinary students are forged into extraordinary individuals. Through 
+            rigorous training, immersive camp experiences, and the unbreakable bonds of camaraderie, 
+            we build not just soldiers, but citizens of character.
+          </p>
+          <p class="about-body">
+            Our unit, rooted in the proud tradition of the NCC, has consistently produced cadets 
+            who lead with integrity, serve with humility, and excel in every arena they enter — 
+            from parade grounds to boardrooms.
+          </p>
+          <div class="about-pillars">
+            <div class="pillar">
+              <div class="pillar-icon">⚔</div>
+              <div>
+                <strong>Discipline</strong>
+                <p>Forged through rigorous training and unwavering routine.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon">🧭</div>
+              <div>
+                <strong>Leadership</strong>
+                <p>Developed through responsibility, decision-making, and mentorship.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon">🤝</div>
+              <div>
+                <strong>Unity</strong>
+                <p>Bound by shared purpose across ranks, regions, and backgrounds.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: visual card stack -->
+        <div class="about-right reveal-right">
+          <div class="about-visual-stack">
+            <div class="visual-card card-back">
+              <img src="https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=600&q=80" alt="NCC Cadets" />
+            </div>
+            <div class="visual-card card-mid">
+              <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80" alt="NCC Training" />
+            </div>
+            <div class="visual-card card-front">
+              <img src="https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?w=600&q=80" alt="NCC Parade" />
+              <div class="card-label">Our 2025 Cadets</div>
+            </div>
+            <!-- Floating badge -->
+            <div class="float-badge">
+              <div class="float-badge-num">24+</div>
+              <div class="float-badge-text">Years of<br/>Service</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EVENTS ===================== -->
+  <section class="events section" id="events">
+    <div class="section-container">
+      <div class="section-header reveal-up">
+        <div class="chapter-tag">Chapter 02 — The Year in Review</div>
+        <h2 class="section-title">Events That <em>Defined</em> Us</h2>
+        <p class="section-sub">A chronicle of challenges, triumphs, and moments that became memories.</p>
+      </div>
+
+      <!-- Timeline -->
+      <div class="timeline">
+
+        <div class="timeline-item reveal-up" data-delay="0">
+          <div class="timeline-marker">
+            <span class="marker-dot"></span>
+            <span class="marker-month">JAN</span>
+          </div>
+          <div class="timeline-card">
+            <div class="tcard-img">
+              <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=500&q=80" alt="Republic Day Parade" />
+              <div class="tcard-overlay">
+                <span>Republic Day</span>
+              </div>
+            </div>
+            <div class="tcard-body">
+              <h3>Republic Day Parade</h3>
+              <p>Our cadets marched with pride at the District-level Republic Day Parade, representing the unit's finest talent in precision drill and immaculate turnout.</p>
+              <div class="tcard-meta">
+                <span>📍 District Ground</span>
+                <span>48 Cadets</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal-up" data-delay="100">
+          <div class="timeline-marker">
+            <span class="marker-dot"></span>
+            <span class="marker-month">MAR</span>
+          </div>
+          <div class="timeline-card">
+            <div class="tcard-img">
+              <img src="https://images.unsplash.com/photo-1527689368864-3a821dbccc34?w=500&q=80" alt="Annual Camp" />
+              <div class="tcard-overlay"><span>Annual Camp</span></div>
+            </div>
+            <div class="tcard-body">
+              <h3>Combined Annual Training Camp</h3>
+              <p>A 10-day intensive camp testing cadets in field craft, obstacle training, map reading, and leadership exercises in challenging terrain.</p>
+              <div class="tcard-meta">
+                <span>📍 Outskirts Training Area</span>
+                <span>10 Days</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal-up" data-delay="200">
+          <div class="timeline-marker">
+            <span class="marker-dot"></span>
+            <span class="marker-month">JUN</span>
+          </div>
+          <div class="timeline-card">
+            <div class="tcard-img">
+              <img src="https://images.unsplash.com/photo-1556075798-4825dfaaf498?w=500&q=80" alt="Shooting Competition" />
+              <div class="tcard-overlay"><span>Shooting Camp</span></div>
+            </div>
+            <div class="tcard-body">
+              <h3>Firing & Shooting Championship</h3>
+              <p>Cadets honed their precision at the annual shooting camp, with several achieving marksman ratings and competing at the state-level selection trials.</p>
+              <div class="tcard-meta">
+                <span>📍 Firing Range</span>
+                <span>18 Participants</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal-up" data-delay="300">
+          <div class="timeline-marker">
+            <span class="marker-dot"></span>
+            <span class="marker-month">AUG</span>
+          </div>
+          <div class="timeline-card">
+            <div class="tcard-img">
+              <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=500&q=80" alt="Independence Day" />
+              <div class="tcard-overlay"><span>Independence Day</span></div>
+            </div>
+            <div class="tcard-body">
+              <h3>Independence Day Celebrations</h3>
+              <p>A solemn and stirring ceremony marked 78 years of freedom. NCC cadets led the flag hoisting guard of honour and presented a cultural programme.</p>
+              <div class="tcard-meta">
+                <span>📍 College Campus</span>
+                <span>Full Contingent</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal-up" data-delay="400">
+          <div class="timeline-marker">
+            <span class="marker-dot"></span>
+            <span class="marker-month">NOV</span>
+          </div>
+          <div class="timeline-card">
+            <div class="tcard-img">
+              <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=500&q=80" alt="NCC Day" />
+              <div class="tcard-overlay"><span>NCC Day</span></div>
+            </div>
+            <div class="tcard-body">
+              <h3>NCC Day Rally & Social Service</h3>
+              <p>Cadets organised blood donation drives, tree plantation, and a cleanliness campaign across three local communities, impacting over 500 citizens.</p>
+              <div class="tcard-meta">
+                <span>📍 City-wide</span>
+                <span>500+ Citizens Impacted</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal-up" data-delay="500">
+          <div class="timeline-marker">
+            <span class="marker-dot"></span>
+            <span class="marker-month">DEC</span>
+          </div>
+          <div class="timeline-card">
+            <div class="tcard-img">
+              <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=500&q=80" alt="Annual Function" />
+              <div class="tcard-overlay"><span>Annual Parade</span></div>
+            </div>
+            <div class="tcard-body">
+              <h3>Annual Passing Out Parade</h3>
+              <p>The grand culmination of the year — seniors passed the torch to a new generation in a ceremony rich with tradition, emotion, and salutes to duty.</p>
+              <div class="tcard-meta">
+                <span>📍 College Parade Ground</span>
+                <span>Farewell Ceremony</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /timeline -->
+    </div>
+  </section>
+
+  <!-- ===================== ACHIEVEMENTS ===================== -->
+  <section class="achievements section" id="achievements">
+    <div class="achievements-bg"></div>
+    <div class="section-container">
+      <div class="section-header reveal-up">
+        <div class="chapter-tag light-tag">Chapter 03 — Honours & Glory</div>
+        <h2 class="section-title light-title">Our <em>Finest</em><br />Moments</h2>
+        <p class="section-sub light-sub">Every medal a story. Every badge a battle won.</p>
+      </div>
+
+      <div class="achievements-grid">
+
+        <div class="ach-card ach-featured reveal-up" data-delay="0">
+          <div class="ach-rank">01</div>
+          <div class="ach-icon">🏆</div>
+          <h3>National Level Camp Selection</h3>
+          <p>Cadet Ananya Sharma selected for the prestigious Republic Day Camp at Delhi — a crowning achievement representing our unit at the national stage.</p>
+          <div class="ach-tag">National · Delhi</div>
+        </div>
+
+        <div class="ach-card reveal-up" data-delay="100">
+          <div class="ach-rank">02</div>
+          <div class="ach-icon">🎯</div>
+          <h3>State Shooting Championship — Gold</h3>
+          <p>Senior Under Officer Rohit Menon clinched gold in the .22 rifle event at the State NCC Shooting Championship, setting a new unit record.</p>
+          <div class="ach-tag">State · Gold Medal</div>
+        </div>
+
+        <div class="ach-card reveal-up" data-delay="200">
+          <div class="ach-rank">03</div>
+          <div class="ach-icon">📜</div>
+          <h3>Best Drill Unit Award</h3>
+          <p>Recognised as the Best Drill Unit at the Zonal NCC Competition, outperforming 14 other units in precision, uniformity, and discipline.</p>
+          <div class="ach-tag">Zonal · Best Unit</div>
+        </div>
+
+        <div class="ach-card reveal-up" data-delay="300">
+          <div class="ach-rank">04</div>
+          <div class="ach-icon">🌿</div>
+          <h3>Eco-Warriors Community Initiative</h3>
+          <p>Our green drive planted 1,000+ saplings and earned commendation from the District Administration for environmental leadership.</p>
+          <div class="ach-tag">Social Impact</div>
+        </div>
+
+        <div class="ach-card reveal-up" data-delay="400">
+          <div class="ach-rank">05</div>
+          <div class="ach-icon">🩸</div>
+          <h3>Blood Donation Drive Record</h3>
+          <p>Organised a camp collecting 220 units of blood — the largest single-day NCC blood drive in the district's recorded history.</p>
+          <div class="ach-tag">Social Service · Record</div>
+        </div>
+
+        <div class="ach-card reveal-up" data-delay="500">
+          <div class="ach-rank">06</div>
+          <div class="ach-icon">⭐</div>
+          <h3>'A' Grade in Annual Inspection</h3>
+          <p>The unit received an 'A' grade in the Annual Training Inspection — for the third consecutive year — a testament to consistent excellence.</p>
+          <div class="ach-tag">Annual Inspection · 'A' Grade</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== GALLERY ===================== -->
+  <section class="gallery section" id="gallery">
+    <div class="section-container">
+      <div class="section-header reveal-up">
+        <div class="chapter-tag">Chapter 04 — Through the Lens</div>
+        <h2 class="section-title">Moments <em>Captured,</em><br />Stories Told</h2>
+      </div>
+
+      <div class="gallery-grid">
+
+        <div class="gallery-item g-tall reveal-up" data-delay="0">
+          <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=700&q=80" alt="Parade" />
+          <div class="gallery-hover">
+            <span class="gallery-label">Republic Day Parade</span>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal-up" data-delay="100">
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=500&q=80" alt="Cadets" />
+          <div class="gallery-hover">
+            <span class="gallery-label">Cadet Bond</span>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal-up" data-delay="150">
+          <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=500&q=80" alt="Training" />
+          <div class="gallery-hover">
+            <span class="gallery-label">Field Training</span>
+          </div>
+        </div>
+
+        <div class="gallery-item g-wide reveal-up" data-delay="200">
+          <img src="https://images.unsplash.com/photo-1527689368864-3a821dbccc34?w=800&q=80" alt="Camp" />
+          <div class="gallery-hover">
+            <span class="gallery-label">Annual Camp 2025</span>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal-up" data-delay="250">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=500&q=80" alt="Award" />
+          <div class="gallery-hover">
+            <span class="gallery-label">Awards Ceremony</span>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal-up" data-delay="300">
+          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=500&q=80" alt="Event" />
+          <div class="gallery-hover">
+            <span class="gallery-label">Annual Function</span>
+          </div>
+        </div>
+
+        <div class="gallery-item g-tall reveal-up" data-delay="350">
+          <img src="https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?w=700&q=80" alt="Shooting" />
+          <div class="gallery-hover">
+            <span class="gallery-label">Shooting Championship</span>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal-up" data-delay="400">
+          <img src="https://images.unsplash.com/photo-1556075798-4825dfaaf498?w=500&q=80" alt="Social" />
+          <div class="gallery-hover">
+            <span class="gallery-label">Social Service Drive</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Lightbox -->
+      <div class="lightbox" id="lightbox">
+        <button class="lb-close" id="lbClose">✕</button>
+        <img class="lb-img" id="lbImg" src="" alt="" />
+        <div class="lb-caption" id="lbCaption"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== MAGAZINE ===================== -->
+  <!-- StPageFlip — realistic page-turn library (jsdelivr CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+
+  <section class="magazine section" id="magazine">
+    <div class="magazine-bg"></div>
+    <div class="section-container">
+
+      <!-- Section header -->
+      <div class="section-header reveal-up">
+        <div class="chapter-tag light-tag">Chapter 05 — The Magazine</div>
+        <h2 class="section-title light-title">Read <em>Veeransh</em><br />2.0</h2>
+        <p class="section-sub light-sub">Flip through this year's edition — one page at a time.</p>
+      </div>
+
+      <!-- ── FLIPBOOK SHELL ── -->
+      <div class="fb-shell reveal-up" id="fbShell">
+
+        <!-- Toolbar -->
+        <div class="fb-toolbar">
+
+          <div class="fb-toolbar-left">
+            <span class="fb-title-badge">VEERANSH 2.0</span>
+          </div>
+
+          <div class="fb-toolbar-center">
+            <label class="fb-jump-label" for="fbJumpInput">Page</label>
+            <input class="fb-jump-input" id="fbJumpInput" type="number" min="1" value="1" />
+            <button class="fb-jump-btn" id="fbJumpBtn">Go</button>
+          </div>
+
+          <div class="fb-toolbar-right">
+            <!-- Sound toggle -->
+            <button class="fb-icon-btn" id="fbSoundBtn" title="Toggle sound">
+              <svg id="fbSoundOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              </svg>
+              <svg id="fbSoundOffIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+              </svg>
+            </button>
+            <!-- Fullscreen -->
+            <button class="fb-icon-btn" id="fbFullscreenBtn" title="Fullscreen">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/>
+              </svg>
+            </button>
+            <!-- Download PDF -->
+            <a class="fb-icon-btn" href="magazine/magazine.pdf" download title="Download PDF">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/>
+              </svg>
+            </a>
+          </div>
+
+        </div><!-- /toolbar -->
+
+        <!-- Book stage -->
+        <div class="fb-stage" id="fbStage">
+
+          <!-- StPageFlip container — pages injected by JS -->
+          <div id="magazine-flipbook"></div>
+
+          <!-- Left arrow -->
+          <button class="fb-nav fb-nav-left" id="fbPrev" aria-label="Previous page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+
+          <!-- Right arrow -->
+          <button class="fb-nav fb-nav-right" id="fbNext" aria-label="Next page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+
+        </div><!-- /fb-stage -->
+
+        <!-- Bottom controls -->
+        <div class="fb-controls">
+          <button class="fb-ctrl-btn" id="fbFirst">«</button>
+          <button class="fb-ctrl-btn" id="fbPrev2">‹ Prev</button>
+          <div class="fb-spread-info" id="fbPageInfo">Page — of —</div>
+          <button class="fb-ctrl-btn" id="fbNext2">Next ›</button>
+          <button class="fb-ctrl-btn" id="fbLast">»</button>
+        </div>
+
+        <!-- Thumbnail strip -->
+        <div class="fb-thumbs-wrap">
+          <div class="fb-thumbs-label">All Pages</div>
+          <div class="fb-thumbs" id="fbThumbs"></div>
+        </div>
+
+      </div><!-- /fb-shell -->
+
+      <!--
+        ══════════════════════════════════════════════════
+        PAGE-TURN SOUND FILE
+        Place your sound file at:  sounds/pageturn.mp3
+        Supported formats: .mp3  .ogg  .wav
+        ══════════════════════════════════════════════════
+      -->
+      <audio id="pageTurnSound" preload="auto">
+        <source src="sounds/pageturn.mp3" type="audio/mpeg">
+        <source src="sounds/pageturn.ogg" type="audio/ogg">
+      </audio>
+
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" id="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="logo-text">VEERANSH <span class="logo-version">2.0</span></span>
+        </div>
+        <p>The Official Annual Magazine of<br /><strong>Deshbandhu College</strong><br />NCC Unit · Est. [Year]</p>
+        <!-- Social media handles -->
+        <div class="footer-social">
+          <a href="https://instagram.com/YOUR_HANDLE" class="social-link" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>@YOUR_HANDLE</span>
+          </a>
+          <a href="https://twitter.com/YOUR_HANDLE" class="social-link" target="_blank" rel="noopener" aria-label="Twitter / X">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+            <span>@YOUR_HANDLE</span>
+          </a>
+          <a href="https://youtube.com/@YOUR_CHANNEL" class="social-link" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23 7s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.6 2.8 12 2.8 12 2.8s-4.6 0-6.8.1c-.6.1-1.9.1-3 1.3C1.3 5 1 7 1 7S.7 9.1.7 11.3v2c0 2.2.3 4.3.3 4.3s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.2 21.8 12 21.8 12 21.8s4.6 0 6.8-.2c.6-.1 1.9-.1 3-1.2.9-.8 1.2-2.8 1.2-2.8s.3-2.1.3-4.3v-2C23.3 9.1 23 7 23 7zM9.7 15.5V8.4l8.1 3.6-8.1 3.5z"/>
+            </svg>
+            <span>YouTube</span>
+          </a>
+          <a href="mailto:ncc@deshbandhucollege.ac.in" class="social-link" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            <span>Email Us</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#about">About NCC</a></li>
+          <li><a href="#events">Events 2025</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#magazine">Magazine</a></li>
+        </ul>
+      </div>
+      <div class="footer-credits">
+        <h4>Credits</h4>
+        <ul>
+          <li><strong>Editor-in-Chief:</strong> Cadet Priya Nair</li>
+          <li><strong>Design Lead:</strong> Cadet [Name]</li>
+          <li><strong>Photography:</strong> Cadet [Name]</li>
+          <li><strong>Faculty Advisor:</strong> [Officer Name]</li>
+          <li><strong>Commandant:</strong> Lt Col [Name]</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Veeransh 2.0 — Deshbandhu College NCC Annual Magazine · All Rights Reserved</p>
+      <p><em>Unity · Discipline · Leadership</em></p>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
