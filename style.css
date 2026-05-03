@@ -889,7 +889,7 @@ body:hover .cursor { opacity: 1; }
 }
 
 /* ===============================
-   MAGAZINE — StPageFlip Flipbook
+   MAGAZINE — Flipbook
    =============================== */
 .magazine {
   background: var(--dark);
@@ -897,34 +897,27 @@ body:hover .cursor { opacity: 1; }
 }
 .magazine-bg {
   position: absolute; inset: 0;
-  background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(201,151,58,0.06), transparent);
+  background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(201,151,58,0.05), transparent);
   pointer-events: none;
-}
-
-/* ── Shell ── */
-.fb-shell {
-  background: var(--dark-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow), 0 0 80px rgba(0,0,0,0.7);
 }
 
 /* ── Toolbar ── */
 .fb-toolbar {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0.75rem 1.2rem;
-  background: var(--black);
-  border-bottom: 1px solid var(--border);
-  gap: 0.8rem; flex-wrap: wrap;
+  flex-wrap: wrap; gap: 0.8rem;
+  padding: 0.8rem 1.2rem;
+  background: var(--dark-card);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  max-width: 1000px; margin: 0 auto;
 }
-.fb-toolbar-left  { display: flex; align-items: center; gap: 0.8rem; }
 .fb-toolbar-center { display: flex; align-items: center; gap: 0.5rem; }
 .fb-toolbar-right  { display: flex; align-items: center; gap: 0.4rem; margin-left: auto; }
 
 .fb-title-badge {
   font-family: var(--font-display);
-  font-size: 0.85rem; letter-spacing: 0.18em;
+  font-size: 0.82rem; letter-spacing: 0.18em;
   color: var(--gold); background: var(--gold-dim);
   padding: 0.25rem 0.75rem; border-radius: 100px;
   border: 1px solid rgba(201,151,58,0.25);
@@ -936,245 +929,135 @@ body:hover .cursor { opacity: 1; }
 .fb-jump-input {
   width: 56px; background: var(--dark-mid);
   border: 1px solid var(--border); border-radius: 6px;
-  color: var(--white); font-family: var(--font-body);
-  font-size: 0.82rem; text-align: center;
-  padding: 0.3rem 0.4rem; outline: none;
-  transition: border-color 0.2s;
+  color: var(--white); font-size: 0.85rem; text-align: center;
+  padding: 0.3rem 0.4rem; outline: none; transition: border-color 0.2s;
+  font-family: var(--font-body);
 }
 .fb-jump-input:focus { border-color: var(--gold); }
 .fb-jump-input::-webkit-inner-spin-button,
 .fb-jump-input::-webkit-outer-spin-button { opacity: 0; }
 .fb-jump-btn {
-  padding: 0.3rem 0.8rem; background: var(--gold);
+  padding: 0.3rem 0.85rem; background: var(--gold);
   color: var(--black); border: none; border-radius: 6px;
-  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em;
   cursor: pointer; font-family: var(--font-body); transition: background 0.2s;
 }
 .fb-jump-btn:hover { background: var(--gold-light); }
 .fb-icon-btn {
   width: 34px; height: 34px; display: grid; place-items: center;
   background: var(--dark-mid); border: 1px solid var(--border);
-  border-radius: 6px; color: var(--white-dim);
-  font-size: 1rem; font-weight: 700; cursor: pointer;
+  border-radius: 6px; color: var(--white-dim); cursor: pointer;
   transition: var(--transition); text-decoration: none;
+  outline: none; -webkit-tap-highlight-color: transparent;
   font-family: var(--font-body);
 }
-.fb-icon-btn svg { width: 15px; height: 15px; }
-.fb-icon-btn:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+.fb-icon-btn:hover { border-color: var(--gold); color: var(--gold); }
 
-/* ── Stage — the room the book sits in ── */
-.fb-stage {
+/* ── Flipbook stage ── */
+.flipbook-stage {
   position: relative;
-  background: #0b0d10;
-  background-image: radial-gradient(ellipse 80% 70% at 50% 60%, rgba(201,151,58,0.04), transparent);
   display: flex; align-items: center; justify-content: center;
-  padding: 1.5rem 3.5rem;
-  min-height: 640px;
+  background: #0a0d12;
+  border: 1px solid var(--border);
+  padding: 2rem 3.5rem;
+  min-height: 680px;
+  max-width: 1000px; margin: 0 auto;
   overflow: hidden;
-  /* Isolate flipbook layout from rest of page — prevents shake propagation */
-  contain: layout style;
 }
 
-/* ── StPageFlip container ── */
+.flipbook-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 2000px;
+}
+
+/* StPageFlip container */
 #magazine-flipbook {
-  position: relative;
-  display: block;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.7);
   outline: none;
   -webkit-tap-highlight-color: transparent;
-  /* Ensure the book never overflows the stage vertically */
-  max-height: calc(100% - 2rem);
 }
 
-/* StPageFlip canvas and wrapper — centred, no focus ring, GPU layer */
-#magazine-flipbook canvas,
-#magazine-flipbook .stf__parent,
-#magazine-flipbook .stf__block,
-#magazine-flipbook .stf__item {
-  margin: 0 auto;
-  display: block !important;
-  outline: none !important;
-  pointer-events: none;
-  /* Promote to GPU layer — eliminates jank during canvas redraw */
-  will-change: transform;
-  transform: translateZ(0);
-}
-/* But the flipbook container itself must receive pointer events */
-#magazine-flipbook {
-  pointer-events: auto;
-}
-
-/* All page divs inside the flipbook */
-#magazine-flipbook .page {
-  background: #fff;
+/* Page styles — from your working CSS */
+.page {
+  background-color: #fdfaf6;
   overflow: hidden;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
 }
-#magazine-flipbook .page img {
-  display: block;
+.page:active { cursor: grabbing; }
+.page img {
   width: 100%; height: 100%;
   object-fit: cover;
   pointer-events: none;
-  user-select: none;
-  -webkit-user-select: none;
+  display: block;
 }
-#magazine-flipbook .page-cover {
-  background: #1a1205;
-}
-
-/* Prevent nav/ctrl buttons from causing scroll-to-focus on click */
-.fb-nav,
-.fb-ctrl-btn,
-.fb-icon-btn {
-  /* Remove focus outline — we use hover styles instead */
-  outline: none;
-  /* Prevent tap highlight on Android */
-  -webkit-tap-highlight-color: transparent;
-  /* Prevent text selection flash on rapid taps */
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-/* card float — CSS animation replaces rAF JS loop */
-@keyframes cardFloat {
-  0%, 100% { transform: rotate(2deg) translateY(0px); }
-  50%       { transform: rotate(2deg) translateY(-6px); }
-}
-.card-front { will-change: transform; }
-
-/* GPU-accelerate hero shapes (static blur, no scroll now) */
-.hero-shape { will-change: auto; }
-
-/* Hide custom cursor DOM elements — replaced by CSS cursor */
-.cursor, .cursor-follower { display: none !important; }
+.page.page-cover { background-color: #0a0f18; }
 
 /* ── Nav arrows ── */
 .fb-nav {
   position: absolute; top: 50%; transform: translateY(-50%);
-  width: 46px; height: 46px;
-  background: rgba(201,151,58,0.12);
+  width: 48px; height: 48px;
+  background: rgba(201,151,58,0.1);
   border: 1px solid rgba(201,151,58,0.3);
   border-radius: 50%;
   display: grid; place-items: center;
   color: var(--gold); cursor: pointer;
-  z-index: 10; transition: var(--transition);
+  z-index: 10; transition: background 0.2s, color 0.2s;
+  outline: none; -webkit-tap-highlight-color: transparent;
+  user-select: none;
 }
 .fb-nav svg { width: 20px; height: 20px; }
-.fb-nav:hover { background: var(--gold); color: var(--black); }
+.fb-nav:hover  { background: var(--gold); color: var(--black); }
 .fb-nav:disabled { opacity: 0.2; cursor: not-allowed; pointer-events: none; }
-.fb-nav-left  { left:  0.6rem; }
-.fb-nav-right { right: 0.6rem; }
-
-/* Touch ripple on nav arrows */
-.fb-nav { overflow: hidden; }
-.fb-ripple {
-  position: absolute; border-radius: 50%;
-  background: rgba(201,151,58,0.35);
-  transform: scale(0); animation: fbRipple 0.5s ease-out;
-  pointer-events: none;
-}
-@keyframes fbRipple { to { transform: scale(3); opacity: 0; } }
+.fb-nav-left  { left:  0.5rem; }
+.fb-nav-right { right: 0.5rem; }
 
 /* ── Bottom controls ── */
 .fb-controls {
   display: flex; align-items: center; justify-content: center;
-  gap: 0.6rem; padding: 0.9rem 1.5rem;
-  background: var(--black); border-top: 1px solid var(--border);
-  flex-wrap: wrap;
+  gap: 0.6rem; padding: 0.9rem 1.5rem; flex-wrap: wrap;
+  background: var(--dark-card);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  max-width: 1000px; margin: 0 auto;
 }
 .fb-ctrl-btn {
   padding: 0.5rem 1.1rem; background: transparent;
   border: 1px solid var(--border); border-radius: 100px;
   color: var(--white-dim); font-size: 0.82rem; font-weight: 600;
-  letter-spacing: 0.06em; cursor: pointer;
+  letter-spacing: 0.05em; cursor: pointer;
   transition: var(--transition); font-family: var(--font-body);
+  outline: none; -webkit-tap-highlight-color: transparent;
 }
 .fb-ctrl-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
 .fb-ctrl-btn:disabled { opacity: 0.25; cursor: not-allowed; }
 .fb-spread-info {
-  padding: 0 1rem; font-size: 0.75rem;
+  padding: 0 1rem; font-size: 0.78rem;
   color: var(--white-dim); letter-spacing: 0.1em;
-  min-width: 140px; text-align: center;
-  font-variant-numeric: tabular-nums;
+  min-width: 120px; text-align: center;
 }
 
-/* ── Thumbnail strip ── */
-.fb-thumbs-wrap {
-  border-top: 1px solid var(--border);
-  background: var(--dark-mid);
-  padding: 1rem 1.2rem;
-}
-.fb-thumbs-label {
-  font-size: 0.65rem; font-weight: 700;
-  letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--gold); margin-bottom: 0.75rem;
-}
-.fb-thumbs {
-  display: flex; gap: 8px; overflow-x: auto;
-  padding-bottom: 6px; scrollbar-width: thin;
-  scrollbar-color: var(--gold) transparent;
-}
-.fb-thumbs::-webkit-scrollbar { height: 3px; }
-.fb-thumbs::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
-.fb-thumb {
-  flex-shrink: 0; width: 64px; cursor: pointer;
-  border-radius: 4px; overflow: hidden;
-  border: 2px solid transparent;
-  transition: border-color 0.2s, transform 0.2s;
-}
-.fb-thumb:hover { transform: translateY(-3px); border-color: rgba(201,151,58,0.5); }
-.fb-thumb.active { border-color: var(--gold); }
-.fb-thumb img {
-  display: block; width: 100%; height: auto;
-  aspect-ratio: 3/4; object-fit: cover;
-  pointer-events: none;
-}
-.fb-thumb-num {
-  font-size: 0.55rem; text-align: center;
-  background: rgba(0,0,0,0.6); color: rgba(255,255,255,0.7);
-  padding: 1px 0;
+/* ── Hint text ── */
+.fb-hint {
+  text-align: center; margin-top: 1rem;
+  font-size: 0.75rem; color: rgba(240,236,228,0.3);
+  letter-spacing: 0.06em;
 }
 
-/* ── Fullscreen mode ── */
-.fb-shell.fullscreen {
-  position: fixed; inset: 0;
-  z-index: 300; border-radius: 0;
-  display: flex; flex-direction: column;
-}
-.fb-shell.fullscreen .fb-stage { flex: 1; min-height: unset; }
-.fb-shell.fullscreen .fb-thumbs-wrap { display: none; }
-
-/* ── Swipe hint ── */
-.fb-swipe-hint {
-  position: absolute; bottom: 14px; left: 50%;
-  transform: translateX(-50%);
-  background: rgba(0,0,0,0.7); color: rgba(240,236,228,0.85);
-  font-size: 0.72rem; letter-spacing: 0.1em;
-  padding: 0.35rem 1rem; border-radius: 100px;
-  white-space: nowrap; z-index: 20; pointer-events: none;
-  animation: hintFade 3.5s ease 1s forwards;
-}
-@keyframes hintFade { 0%,80%{opacity:1} 100%{opacity:0;visibility:hidden} }
-
-/* ── Android / touch device overrides ── */
+/* ── Mobile ── */
 @media (hover: none) and (pointer: coarse) {
-  .fb-nav         { width: 54px; height: 54px; }
-  .fb-ctrl-btn    { padding: 0.7rem 1.3rem; font-size: 0.9rem; min-height: 44px; }
-  .fb-icon-btn    { width: 42px; height: 42px; }
-  .fb-jump-input  { width: 68px; font-size: 0.95rem; padding: 0.45rem; }
-  .fb-jump-btn    { padding: 0.45rem 1rem; font-size: 0.88rem; min-height: 44px; }
-  .fb-spread-info { font-size: 0.9rem; }
-  .fb-stage       { padding: 1rem 3.5rem; }
-  .fb-thumb       { width: 72px; }
-}
-
-/* ── Responsive ── */
-@media (max-width: 900px) {
-  .fb-stage { padding: 1.2rem 3rem; min-height: 480px; }
-  .fb-toolbar-center { display: none; }
+  .fb-nav    { width: 54px; height: 54px; }
+  .fb-ctrl-btn { padding: 0.7rem 1.2rem; font-size: 0.88rem; min-height: 44px; }
+  .fb-icon-btn { width: 42px; height: 42px; }
+  .flipbook-stage { padding: 1rem 2.8rem; min-height: 520px; }
 }
 @media (max-width: 600px) {
-  .fb-stage { padding: 0.8rem 2.8rem; min-height: 400px; }
-  .fb-thumbs-wrap { display: none; }
-  .fb-toolbar { padding: 0.6rem 0.8rem; }
+  .flipbook-stage { padding: 0.8rem 2.5rem; min-height: 440px; }
+  .fb-toolbar-center { display: none; }
 }
 
 /* ===============================

@@ -67,12 +67,12 @@
     <div class="hero-content">
       <div class="hero-eyebrow">
         <span class="eyebrow-line"></span>
-        <span>Deshbandhu College Presents</span>
+        <span>Deshbandhu College · NCC Annual Publication · 2025</span>
         <span class="eyebrow-line"></span>
       </div>
       <h1 class="hero-title">
         <span class="title-line line-1">VEERANSH</span>
-        <span class="title-line line-2 italic-accent"></span>
+        <span class="title-line line-2 italic-accent">Edition</span>
         <span class="title-line line-3">2.0</span>
       </h1>
       <p class="hero-tagline">
@@ -459,111 +459,74 @@
     </div>
   </section>
 
-  <!-- ===================== MAGAZINE ===================== -->
-  <!-- StPageFlip — realistic page-turn library (jsdelivr CDN) -->
-  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+  <!-- StPageFlip CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
 
   <section class="magazine section" id="magazine">
     <div class="magazine-bg"></div>
     <div class="section-container">
 
-      <!-- Section header -->
       <div class="section-header reveal-up">
         <div class="chapter-tag light-tag">Chapter 05 — The Magazine</div>
         <h2 class="section-title light-title">Read <em>Veeransh</em><br />2.0</h2>
-        <p class="section-sub light-sub">Flip through this year's edition — one page at a time.</p>
+        <p class="section-sub light-sub">Drag the corners or use arrows to flip pages.</p>
       </div>
 
-      <!-- ── FLIPBOOK SHELL ── -->
-      <div class="fb-shell reveal-up" id="fbShell">
+      <!-- Sound file — place at: sounds/pageturn.mp3 -->
+      <audio id="page-turn-sound" src="sounds/pageturn.mp3" preload="auto"></audio>
 
-        <!-- Toolbar -->
-        <div class="fb-toolbar">
+      <!-- Toolbar -->
+      <div class="fb-toolbar reveal-up">
+        <span class="fb-title-badge">VEERANSH 2.0</span>
+        <div class="fb-toolbar-center">
+          <label class="fb-jump-label" for="fbJumpInput">Page</label>
+          <input class="fb-jump-input" id="fbJumpInput" type="number" min="1" value="1" />
+          <button class="fb-jump-btn" id="fbJumpBtn">Go</button>
+        </div>
+        <div class="fb-toolbar-right">
+          <button class="fb-icon-btn" id="fbSoundBtn" title="Toggle sound">
+            <svg id="fbSoundOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            </svg>
+            <svg id="fbSoundOffIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;width:16px;height:16px">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+            </svg>
+          </button>
+          <a class="fb-icon-btn" href="magazine/magazine.pdf" download title="Download PDF">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px">
+              <path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/>
+            </svg>
+          </a>
+        </div>
+      </div>
 
-          <div class="fb-toolbar-left">
-            <span class="fb-title-badge">VEERANSH 2.0</span>
-          </div>
+      <!-- Flipbook stage -->
+      <div class="flipbook-stage reveal-up">
+        <button class="fb-nav fb-nav-left" id="fbPrev" aria-label="Previous">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
 
-          <div class="fb-toolbar-center">
-            <label class="fb-jump-label" for="fbJumpInput">Page</label>
-            <input class="fb-jump-input" id="fbJumpInput" type="number" min="1" value="1" />
-            <button class="fb-jump-btn" id="fbJumpBtn">Go</button>
-          </div>
-
-          <div class="fb-toolbar-right">
-            <!-- Sound toggle -->
-            <button class="fb-icon-btn" id="fbSoundBtn" title="Toggle sound">
-              <svg id="fbSoundOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-              </svg>
-              <svg id="fbSoundOffIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
-              </svg>
-            </button>
-            <!-- Fullscreen -->
-            <button class="fb-icon-btn" id="fbFullscreenBtn" title="Fullscreen">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/>
-              </svg>
-            </button>
-            <!-- Download PDF -->
-            <a class="fb-icon-btn" href="magazine/magazine.pdf" download title="Download PDF">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/>
-              </svg>
-            </a>
-          </div>
-
-        </div><!-- /toolbar -->
-
-        <!-- Book stage -->
-        <div class="fb-stage" id="fbStage">
-
-          <!-- StPageFlip container — pages injected by JS -->
+        <div class="flipbook-wrapper">
           <div id="magazine-flipbook"></div>
-
-          <!-- Left arrow -->
-          <button class="fb-nav fb-nav-left" id="fbPrev" aria-label="Previous page">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
-          </button>
-
-          <!-- Right arrow -->
-          <button class="fb-nav fb-nav-right" id="fbNext" aria-label="Next page">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
-          </button>
-
-        </div><!-- /fb-stage -->
-
-        <!-- Bottom controls -->
-        <div class="fb-controls">
-          <button class="fb-ctrl-btn" id="fbFirst">«</button>
-          <button class="fb-ctrl-btn" id="fbPrev2">‹ Prev</button>
-          <div class="fb-spread-info" id="fbPageInfo">Page — of —</div>
-          <button class="fb-ctrl-btn" id="fbNext2">Next ›</button>
-          <button class="fb-ctrl-btn" id="fbLast">»</button>
         </div>
 
-        <!-- Thumbnail strip -->
-        <div class="fb-thumbs-wrap">
-          <div class="fb-thumbs-label">All Pages</div>
-          <div class="fb-thumbs" id="fbThumbs"></div>
-        </div>
+        <button class="fb-nav fb-nav-right" id="fbNext" aria-label="Next">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
 
-      </div><!-- /fb-shell -->
+      <!-- Page info -->
+      <div class="fb-controls reveal-up">
+        <button class="fb-ctrl-btn" id="fbFirst">«</button>
+        <button class="fb-ctrl-btn" id="fbPrev2">‹ Prev</button>
+        <div class="fb-spread-info" id="fbPageInfo">Page — of —</div>
+        <button class="fb-ctrl-btn" id="fbNext2">Next ›</button>
+        <button class="fb-ctrl-btn" id="fbLast">»</button>
+      </div>
 
-      <!--
-        ══════════════════════════════════════════════════
-        PAGE-TURN SOUND FILE
-        Place your sound file at:  sounds/pageturn.mp3
-        Supported formats: .mp3  .ogg  .wav
-        ══════════════════════════════════════════════════
-      -->
-      <audio id="pageTurnSound" preload="auto">
-        <source src="sounds/pageturn.mp3" type="audio/mpeg">
-        <source src="sounds/pageturn.ogg" type="audio/ogg">
-      </audio>
+      <p class="fb-hint">Click and drag the page corners to flip · Swipe on mobile</p>
 
     </div>
   </section>

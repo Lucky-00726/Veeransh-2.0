@@ -204,453 +204,161 @@ function animateHeroLines() {
 })();
 
 /* ===============================
-   9. StPageFlip FLIPBOOK ENGINE
-   ── Realistic page-turn · Sound · Android UX ──
+   9. FLIPBOOK — Your exact working implementation
    =============================== */
 (function initFlipbook() {
 
-  /* ══════════════════════════════════════════════════════
-     CONFIGURATION — edit these to match your setup
-  ══════════════════════════════════════════════════════
+  /* ── CONFIG — edit these two lines ── */
+  const TOTAL_PAGES  = 111;
+  const IMAGE_PREFIX = 'Health & Hygiene Full_page-'; // prefix before 0001.jpg
+  const IMAGE_FOLDER = 'assets/images/';
+  const IMAGE_EXT    = '.jpg';
 
-     TOTAL_PAGES  : exact number of page images you have
+  const flipbookElement = document.getElementById('magazine-flipbook');
+  if (!flipbookElement) return;
 
-     IMAGE_FOLDER : folder where images live (relative to index.html)
-     IMAGE_PREFIX : the part of the filename BEFORE the page number
-     IMAGE_SUFFIX : the part AFTER the page number (extension)
-
-     Your files:  assets/images/Health & Hygiene Full_page-0001.jpg
-     So:
-       FOLDER = 'assets/images/'
-       PREFIX = 'Health & Hygiene Full_page-'
-       SUFFIX = '.jpg'
-
-     RENAME TIP: If you want simpler filenames, rename your files to
-     page-0001.jpg, page-0002.jpg … and set:
-       PREFIX = 'page-'
-       SUFFIX = '.jpg'
-
-  ══════════════════════════════════════════════════════ */
-  const TOTAL_PAGES    = 111;
-  const IMAGE_FOLDER   = 'assets/images/';
-  const IMAGE_PREFIX   = 'Health & Hygiene Full_page-';
-  const IMAGE_SUFFIX   = '.jpg';   // change to .png if your images are PNGs
-
-  /* ── DOM refs ── */
-  const flipbookEl  = document.getElementById('magazine-flipbook');
-  const stage       = document.getElementById('fbStage');
-  const shell       = document.getElementById('fbShell');
-  const pageInfo    = document.getElementById('fbPageInfo');
-  const thumbsEl    = document.getElementById('fbThumbs');
-  const jumpInput   = document.getElementById('fbJumpInput');
-  const jumpBtn     = document.getElementById('fbJumpBtn');
-  const prevBtn     = document.getElementById('fbPrev');
-  const nextBtn     = document.getElementById('fbNext');
-  const prevBtn2    = document.getElementById('fbPrev2');
-  const nextBtn2    = document.getElementById('fbNext2');
-  const firstBtn    = document.getElementById('fbFirst');
-  const lastBtn     = document.getElementById('fbLast');
-  const soundBtn    = document.getElementById('fbSoundBtn');
-  const soundOnIcon = document.getElementById('fbSoundOnIcon');
-  const soundOffIcon= document.getElementById('fbSoundOffIcon');
-  const fsBtn       = document.getElementById('fbFullscreenBtn');
-  const turnSound   = document.getElementById('pageTurnSound');
-
-  if (!flipbookEl) return;
-
-  /* ── State ── */
-  let pageFlip   = null;
-  let soundOn    = true;
-  let isMobile   = window.innerWidth <= 640;
-
-  /* ── Zero-pad helper ── */
-  function pad(n, width) {
-    return String(n).padStart(width, '0');
+  /* ── Guard: wait for StPageFlip library ── */
+  function waitForLib(cb) {
+    if (typeof St !== 'undefined' && St.PageFlip) { cb(); return; }
+    let tries = 0;
+    const t = setInterval(() => {
+      tries++;
+      if (typeof St !== 'undefined' && St.PageFlip) { clearInterval(t); cb(); }
+      else if (tries > 40) {
+        clearInterval(t);
+        flipbookElement.innerHTML = '<div style="color:#c9973a;text-align:center;padding:3rem;font-size:0.9rem;">Could not load flipbook library. Check internet connection and reload.<br><br><a href=\'magazine/magazine.pdf\' style=\'color:#c9973a\'>Download PDF instead</a></div>';
+      }
+    }, 250);
   }
 
-  /* ── Build page image path ──
-     Encodes only the filename (not the folder slashes).
-     Handles spaces, &, parentheses, etc. in filenames.
-  ── */
-  function imgPath(pageNum) {
-    const filename = IMAGE_PREFIX + pad(pageNum, 4) + IMAGE_SUFFIX;
-    // encodeURIComponent encodes spaces → %20, & → %26, etc.
-    // but we keep the folder path as-is (no encoding needed there)
-    return IMAGE_FOLDER + encodeURIComponent(filename);
-  }
+  waitForLib(function() {
 
-  /* ── Play page-turn sound ── */
-  function playSound() {
-    if (!soundOn || !turnSound) return;
-    turnSound.currentTime = 0;
-    turnSound.play().catch(() => {});
-  }
+    /* ── Build pages — your exact logic ── */
+    for (let i = 1; i <= TOTAL_PAGES; i++) {
+      const pageDiv = document.createElement('div');
+      pageDiv.className = 'page';
 
-  /* ── Sound toggle ── */
-  if (soundBtn) {
-    soundBtn.addEventListener('click', () => {
-      soundOn = !soundOn;
-      soundOnIcon.style.display  = soundOn ? '' : 'none';
-      soundOffIcon.style.display = soundOn ? 'none' : '';
-      soundBtn.style.borderColor = soundOn ? '' : 'rgba(180,50,50,0.5)';
-    });
-  }
-
-  /* ── Compute book dimensions — called ONCE on init, then fixed ── */
-  function getBookSize() {
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-
-    if (vw <= 480) {
-      // Small mobile: nearly full width
-      const w = Math.min(vw - 80, 320);
-      return { w, h: Math.round(w / 0.707) };
-    } else if (vw <= 768) {
-      // Tablet / large phone
-      const w = Math.min(vw - 120, 380);
-      return { w, h: Math.round(w / 0.707) };
-    } else {
-      // Desktop — height-constrained
-      const maxH = Math.round(vh * 0.65);
-      const h    = Math.min(maxH, 600);
-      const w    = Math.round(h * 0.707);
-      return { w, h };
-    }
-  }
-
-  /* ── Inject page divs ──
-     With showCover:false + usePortrait:true, StPageFlip shows
-     ONE page at a time. Total must be even. We simply:
-       - Use your images as-is (page 1 … TOTAL_PAGES)
-       - Add ONE blank page at the end if total is odd
-     No covers, no endpapers needed.
-  ── */
-  function buildPages() {
-    flipbookEl.innerHTML = '';
-
-    // Must be even for clean pairing
-    const total = TOTAL_PAGES % 2 === 0 ? TOTAL_PAGES : TOTAL_PAGES + 1;
-    window._flipbookTotal = total;
-
-    for (let i = 1; i <= total; i++) {
-      const div = document.createElement('div');
-      div.className = 'page';
-
-      if (i > TOTAL_PAGES) {
-        // Final blank page (only added when TOTAL_PAGES is odd)
-        div.innerHTML = makeEndpaperHTML();
-        flipbookEl.appendChild(div);
-        continue;
+      if (i === 1 || i === TOTAL_PAGES) {
+        pageDiv.classList.add('page-cover');
+        pageDiv.setAttribute('data-density', 'hard');
       }
 
-      const img     = document.createElement('img');
-      img.src       = imgPath(i);
-      img.alt       = `Page ${i}`;
-      img.loading   = i <= 6 ? 'eager' : 'lazy';
-      img.onerror   = function () {
-        console.warn(`[Veeransh] Missing: ${decodeURIComponent(this.src)}`);
-        div.style.cssText = 'background:#111;display:flex;align-items:center;justify-content:center;';
-        const lbl = document.createElement('span');
-        lbl.textContent   = `Page ${i}`;
-        lbl.style.cssText = 'color:rgba(255,255,255,0.15);font-size:1rem;font-family:sans-serif;';
-        div.appendChild(lbl);
-        this.remove();
-      };
-      img.addEventListener('contextmenu', e => e.preventDefault());
-      div.appendChild(img);
-      flipbookEl.appendChild(div);
+      const paddedNumber = String(i).padStart(4, '0');
+      const img          = document.createElement('img');
+      img.src            = IMAGE_FOLDER + IMAGE_PREFIX + paddedNumber + IMAGE_EXT;
+      img.alt            = 'Page ' + i;
+      img.loading        = i <= 4 ? 'eager' : 'lazy';
+
+      pageDiv.appendChild(img);
+      flipbookElement.appendChild(pageDiv);
     }
-  }
 
-  /* ── Endpaper HTML ── */
-  function makeEndpaperHTML() {
-    return `<div style="width:100%;height:100%;background:#0d0f14;
-      display:flex;align-items:center;justify-content:center;">
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;
-        letter-spacing:0.25em;color:rgba(201,151,58,0.2);">VEERANSH 2.0</div>
-    </div>`;
-  }
-
-  /* ── Init StPageFlip ── */
-  function initPageFlip() {
-    const { w, h } = getBookSize();
-    const onMobile = window.innerWidth <= 640;
-
-    pageFlip = new St.PageFlip(flipbookEl, {
-      width:               w,
-      height:              h,
-      size:                'fixed',        // ← FIXED not stretch — stops mid-flip resize
-      minWidth:            w,
-      maxWidth:            w,
-      minHeight:           h,
-      maxHeight:           h,
-      maxShadowOpacity:    onMobile ? 0 : 0.4,  // ← no shadow on mobile = faster
-      showCover:           false,
+    /* ── Init PageFlip — your exact config ── */
+    const pageFlip = new St.PageFlip(flipbookElement, {
+      width:               400,
+      height:              600,
+      size:                'stretch',
+      minWidth:            315,
+      maxWidth:            1000,
+      minHeight:           420,
+      maxHeight:           1350,
+      maxShadowOpacity:    0.5,
+      showCover:           true,
       mobileScrollSupport: false,
-      usePortrait:         true,
-      autoSize:            false,          // ← OFF — prevents layout recalc during flip
-      clickEventForward:   false,          // ← OFF — clicks on page should not trigger flip (use buttons)
-      useMouseEvents:      !onMobile,      // ← mouse drag only on desktop
-      swipeDistance:       40,
-      startPage:           0,
-      drawShadow:          !onMobile,      // ← no shadow on mobile = faster canvas
-      flippingTime:        800,            // ← slightly longer = smoother, less jarring
+      usePortrait:         true
     });
 
     pageFlip.loadFromHTML(document.querySelectorAll('#magazine-flipbook .page'));
 
-    /* ── SCROLL FIX — pure CSS approach, zero JS fighting ──
-       Problem: StPageFlip focuses its internal canvas after flip,
-       browser then scrolls to bring it into view.
-       Solution: scroll-margin-top on the shell so "scroll into view"
-       lands correctly without jumping. No pinnedY, no scrollTo fights.
-    ── */
-    if (shell) {
-      shell.style.scrollMarginTop = '100px';
+    /* ── Sound — your exact logic, matching audio ID ── */
+    const turnSound = document.getElementById('page-turn-sound');
+
+    pageFlip.on('flip', () => {
+      if (turnSound) {
+        turnSound.currentTime = 0;
+        turnSound.play().catch(() => {});
+      }
+
+      // Update page counter
+      const idx = pageFlip.getCurrentPageIndex();
+      const info = document.getElementById('fbPageInfo');
+      if (info) info.textContent = 'Page ' + (idx + 1) + ' of ' + TOTAL_PAGES;
+      const jump = document.getElementById('fbJumpInput');
+      if (jump) jump.value = idx + 1;
+
+      // Update nav button states
+      updateNavBtns(idx);
+    });
+
+    pageFlip.on('init', () => {
+      const info = document.getElementById('fbPageInfo');
+      if (info) info.textContent = 'Page 1 of ' + TOTAL_PAGES;
+      updateNavBtns(0);
+    });
+
+    function updateNavBtns(idx) {
+      const atStart = idx <= 0;
+      const atEnd   = idx >= TOTAL_PAGES - 1;
+      ['fbPrev','fbPrev2','fbFirst'].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.disabled = atStart;
+      });
+      ['fbNext','fbNext2','fbLast'].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.disabled = atEnd;
+      });
     }
 
-    // Make all focusable elements inside the flipbook inert
-    const makeFocusInert = () => {
-      flipbookEl.querySelectorAll('canvas, .stf__parent, .stf__block, .stf__item')
-        .forEach(el => {
-          el.setAttribute('tabindex', '-1');
-          el.style.outline = 'none';
-          el.style.pointerEvents = 'none';
-        });
-      flipbookEl.setAttribute('tabindex', '-1');
+    /* ── Navigation buttons ── */
+    const nav = (id, fn) => {
+      const b = document.getElementById(id);
+      if (b) b.addEventListener('click', (e) => { e.preventDefault(); fn(); b.blur(); });
     };
 
-    // Intercept focus inside flipbook before browser can scroll
-    flipbookEl.addEventListener('focus', e => {
-      e.preventDefault();
-      e.target.blur();
-    }, { capture: true, passive: false });
+    nav('fbPrev',  () => pageFlip.flipPrev());
+    nav('fbNext',  () => pageFlip.flipNext());
+    nav('fbPrev2', () => pageFlip.flipPrev());
+    nav('fbNext2', () => pageFlip.flipNext());
+    nav('fbFirst', () => pageFlip.flip(0));
+    nav('fbLast',  () => pageFlip.flip(TOTAL_PAGES - 1));
 
-    pageFlip.on('flip', e => {
-      playSound();
-      updateUI(e.data);
-      makeFocusInert();
-    });
-
-    pageFlip.on('changeState', () => {
-      updateButtons();
-      makeFocusInert();
-    });
-
-    pageFlip.on('init', e => {
-      updateUI(e.data);
-      buildThumbs();
-      updateButtons();
-      makeFocusInert();
-    });
-  }
-
-  /* ── Update page counter ── */
-  const PAGE_OFFSET = 0; // no covers/endpapers prepended
-
-  function updateUI(pageIndex) {
-    const display = Math.min(pageIndex + 1, TOTAL_PAGES);
-    if (pageInfo)  pageInfo.textContent = `Page ${display} of ${TOTAL_PAGES}`;
-    if (jumpInput) jumpInput.value      = display;
-    highlightThumb(pageIndex);
-  }
-
-  /* ── Enable / disable nav buttons ── */
-  function updateButtons() {
-    if (!pageFlip) return;
-    const total   = window._flipbookTotal || TOTAL_PAGES;
-    const idx     = pageFlip.getCurrentPageIndex();
-    [prevBtn, prevBtn2, firstBtn].forEach(b => { if (b) b.disabled = idx <= 0; });
-    [nextBtn, nextBtn2, lastBtn ].forEach(b => { if (b) b.disabled = idx >= total - 1; });
-  }
-
-  /* ── Thumbnail strip ── */
-  function buildThumbs() {
-    if (!thumbsEl) return;
-    thumbsEl.innerHTML = '';
-
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const img = entry.target.querySelector('img[data-src]');
-        if (img) { img.src = img.dataset.src; delete img.dataset.src; }
-        obs.unobserve(entry.target);
-      });
-    }, { root: thumbsEl, rootMargin: '0px 400px 0px 400px' });
-
-    // Show thumbs for all content pages
-    for (let i = 0; i < TOTAL_PAGES; i++) {
-      const flipIndex = i + PAGE_OFFSET; // = i since PAGE_OFFSET is 0
-
-      const wrap = document.createElement('div');
-      wrap.className    = 'fb-thumb';
-      wrap.dataset.page = flipIndex;
-
-      const img  = document.createElement('img');
-      img.dataset.src = imgPath(i + 1);
-      img.alt         = `Page ${i + 1}`;
-
-      const num  = document.createElement('div');
-      num.className   = 'fb-thumb-num';
-      num.textContent = i + 1;
-
-      wrap.appendChild(img);
-      wrap.appendChild(num);
-      thumbsEl.appendChild(wrap);
-
-      wrap.addEventListener('click', () => {
-        if (pageFlip) pageFlip.flip(flipIndex);
-      });
-
-      obs.observe(wrap);
-    }
-  }
-
-  function highlightThumb(pageIndex) {
-    if (!thumbsEl) return;
-    thumbsEl.querySelectorAll('.fb-thumb').forEach(t => {
-      t.classList.toggle('active', parseInt(t.dataset.page) === pageIndex);
-    });
-    const active = thumbsEl.querySelector('.fb-thumb.active');
-    if (active) active.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-  }
-
-  /* ── Navigation buttons ── */
-  function addRipple(btn) {
-    btn.addEventListener('touchstart', e => {
-      const r    = document.createElement('span');
-      r.className = 'fb-ripple';
-      const rect  = btn.getBoundingClientRect();
-      const size  = Math.max(rect.width, rect.height);
-      r.style.cssText = `width:${size}px;height:${size}px;left:${e.touches[0].clientX-rect.left-size/2}px;top:${e.touches[0].clientY-rect.top-size/2}px`;
-      btn.appendChild(r);
-      setTimeout(() => r.remove(), 600);
-    }, { passive: true });
-  }
-
-  [prevBtn, nextBtn, prevBtn2, nextBtn2, firstBtn, lastBtn].forEach(b => {
-    if (b) addRipple(b);
-  });
-
-  if (prevBtn)  prevBtn.onclick  = (e) => { e.preventDefault(); pageFlip && pageFlip.flipPrev();                                       prevBtn.blur(); };
-  if (nextBtn)  nextBtn.onclick  = (e) => { e.preventDefault(); pageFlip && pageFlip.flipNext();                                       nextBtn.blur(); };
-  if (prevBtn2) prevBtn2.onclick = (e) => { e.preventDefault(); pageFlip && pageFlip.flipPrev();                                       prevBtn2.blur(); };
-  if (nextBtn2) nextBtn2.onclick = (e) => { e.preventDefault(); pageFlip && pageFlip.flipNext();                                       nextBtn2.blur(); };
-  if (firstBtn) firstBtn.onclick = (e) => { e.preventDefault(); pageFlip && pageFlip.flip(0);                                          firstBtn.blur(); };
-  if (lastBtn)  lastBtn.onclick  = (e) => { e.preventDefault(); pageFlip && pageFlip.flip((window._flipbookTotal || TOTAL_PAGES) - 1); lastBtn.blur(); };
-
-  /* ── Jump to page ── */
-  function jumpToPage() {
-    if (!pageFlip || !jumpInput) return;
-    const p = parseInt(jumpInput.value, 10);
-    if (p >= 1 && p <= TOTAL_PAGES) pageFlip.flip(p - 1);
-  }
-  if (jumpBtn)   jumpBtn.addEventListener('click', jumpToPage);
-  if (jumpInput) jumpInput.addEventListener('keydown', e => { if (e.key === 'Enter') jumpToPage(); });
-
-  /* ── Keyboard navigation ── */
-  document.addEventListener('keydown', e => {
-    if (!pageFlip || !shell) return;
-    const rect = shell.getBoundingClientRect();
-    if (rect.top > window.innerHeight || rect.bottom < 0) return;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); pageFlip.flipNext(); }
-    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   { e.preventDefault(); pageFlip.flipPrev(); }
-    if (e.key === 'Home') pageFlip.flip(0);
-    if (e.key === 'End')  pageFlip.flip(TOTAL_PAGES - 1);
-    if (e.key === 'Escape' && shell.classList.contains('fullscreen')) exitFullscreen();
-  });
-
-  /* ── Fullscreen ── */
-  function exitFullscreen() {
-    shell.classList.remove('fullscreen');
-    document.body.style.overflow = '';
-    if (document.exitFullscreen && document.fullscreenElement) document.exitFullscreen().catch(()=>{});
-    setTimeout(() => pageFlip && pageFlip.update(), 200);
-  }
-
-  if (fsBtn) {
-    fsBtn.addEventListener('click', () => {
-      if (shell.classList.contains('fullscreen')) {
-        exitFullscreen();
-      } else {
-        shell.classList.add('fullscreen');
-        document.body.style.overflow = 'hidden';
-        if (stage.requestFullscreen) stage.requestFullscreen().catch(()=>{});
-        setTimeout(() => pageFlip && pageFlip.update(), 200);
+    /* ── Jump to page ── */
+    const jumpBtn   = document.getElementById('fbJumpBtn');
+    const jumpInput = document.getElementById('fbJumpInput');
+    if (jumpBtn && jumpInput) {
+      function doJump() {
+        const p = parseInt(jumpInput.value, 10);
+        if (p >= 1 && p <= TOTAL_PAGES) pageFlip.flip(p - 1);
       }
-    });
-  }
-
-  /* ── Responsive resize — rebuild if viewport changes significantly ── */
-  let resizeTimer;
-  window.addEventListener('resize', () => {
-    isMobile = window.innerWidth <= 640;
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      if (pageFlip) pageFlip.update();
-    }, 300);
-  }, { passive: true });
-
-  /* ── Swipe hint on first load (mobile only) ── */
-  function showSwipeHint() {
-    if (!('ontouchstart' in window)) return;
-    const hint = document.createElement('div');
-    hint.className   = 'fb-swipe-hint';
-    hint.textContent = '← Swipe to turn pages →';
-    stage.appendChild(hint);
-    setTimeout(() => hint.remove(), 5000);
-  }
-
-  /* ── Lazy-init: only build & init when section scrolls into view ── */
-  const magSection = document.getElementById('magazine');
-  const obs = new IntersectionObserver(entries => {
-    if (!entries[0].isIntersecting) return;
-    obs.disconnect();
-
-    // Guard: StPageFlip must be loaded
-    if (typeof St === 'undefined' || !St.PageFlip) {
-      // Try loading from unpkg as fallback
-      const fallback = document.createElement('script');
-      fallback.src = 'https://unpkg.com/page-flip@2.0.7/dist/js/page-flip.browser.js';
-      fallback.onload = () => {
-        if (typeof St !== 'undefined' && St.PageFlip) {
-          buildPages(); initPageFlip(); showSwipeHint();
-        } else {
-          showLibError();
-        }
-      };
-      fallback.onerror = showLibError;
-      document.head.appendChild(fallback);
-      return;
+      jumpBtn.addEventListener('click', doJump);
+      jumpInput.addEventListener('keydown', e => { if (e.key === 'Enter') doJump(); });
     }
 
-    buildPages();
-    initPageFlip();
-    showSwipeHint();
+    /* ── Sound toggle ── */
+    const soundBtn     = document.getElementById('fbSoundBtn');
+    const soundOnIcon  = document.getElementById('fbSoundOnIcon');
+    const soundOffIcon = document.getElementById('fbSoundOffIcon');
+    let soundEnabled   = true;
+    if (soundBtn) {
+      soundBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        if (turnSound) turnSound.muted = !soundEnabled;
+        if (soundOnIcon)  soundOnIcon.style.display  = soundEnabled ? '' : 'none';
+        if (soundOffIcon) soundOffIcon.style.display = soundEnabled ? 'none' : '';
+      });
+    }
 
-  }, { rootMargin: '300px' });
+    /* ── Keyboard navigation ── */
+    document.addEventListener('keydown', e => {
+      const section = document.getElementById('magazine');
+      if (!section) return;
+      const rect = section.getBoundingClientRect();
+      if (rect.top > window.innerHeight || rect.bottom < 0) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); pageFlip.flipNext(); }
+      if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   { e.preventDefault(); pageFlip.flipPrev(); }
+    });
 
-  /* ── Library load error ── */
-  function showLibError() {
-    if (!stage) return;
-    stage.innerHTML = `
-      <div style="color:var(--white-dim);text-align:center;padding:3rem 2rem;line-height:1.8;">
-        <div style="font-size:2rem;margin-bottom:1rem;">📄</div>
-        <div style="font-size:1rem;font-weight:600;color:var(--white);margin-bottom:0.5rem;">
-          Flipbook library could not load
-        </div>
-        <div style="font-size:0.85rem;margin-bottom:1.5rem;">
-          You need an internet connection to view the magazine.<br/>
-          Check your connection and
-          <a href="javascript:location.reload()" style="color:var(--gold);text-decoration:underline;">reload the page</a>.
-        </div>
-        <a href="magazine/magazine.pdf" style="display:inline-block;padding:0.6rem 1.4rem;background:var(--gold);color:var(--black);border-radius:100px;font-weight:700;font-size:0.82rem;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;">
-          Download PDF Instead
-        </a>
-      </div>`;
-  }
-
-  if (magSection) obs.observe(magSection);
+  }); // end waitForLib
 
 })();
 
